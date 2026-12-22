@@ -1,6 +1,7 @@
 /* شركة غسان القابضة — ملف مشترك لكل المواقع:
    1) منع الإضافة والتعديل والحذف لما ما يكون فيه نت (مع شريط أحمر فوق)
-   2) داخل التطبيق فقط: أزرار 🏠 الرئيسية و ➕ / ➖ تكبير وتصغير الصفحة */
+   2) داخل التطبيق فقط: أزرار 🏠 الرئيسية و ➕ / ➖ تكبير وتصغير الصفحة
+   3) تحديث تلقائي: لو انرفعت نسخة أحدث من الموقع يحدّث نفسه، ولو فيه شي مفتوح يطلع شريط بس */
 (function () {
   if (window.GHGuard) return;
   var HOME = "/rawabit/";
@@ -39,6 +40,7 @@
     "#ghOff{position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#c0392b;color:#fff;text-align:center;font:600 14px/1.5 -apple-system,Tahoma,Arial,sans-serif;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));direction:rtl;box-shadow:0 2px 8px rgba(0,0,0,.25)}" +
     "#ghToast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483001;max-width:92vw;background:#3a2e17;color:#fff;border-radius:14px;padding:11px 16px;font:600 15px/1.5 -apple-system,Tahoma,Arial,sans-serif;direction:rtl;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}" +
     "#ghToast.bad{background:#c0392b}#ghToast.ok{background:#2e7d32}" +
+    "#ghUpd{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147482998;max-width:94vw;border:0;border-radius:22px;background:#1f5c57;color:#fff;font:700 15px/1.4 -apple-system,Tahoma,Arial,sans-serif;padding:11px 18px;direction:rtl;cursor:pointer;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}" +
     "html.gh-off .gh-w{opacity:.45!important}" +
     "#ghBar{position:fixed;left:8px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:2147482999;display:flex;flex-direction:column;gap:6px;direction:rtl}" +
     "#ghBar button{width:42px;height:42px;border-radius:50%;border:1px solid #e5d6ac;background:rgba(255,253,247,.94);color:#8a6414;font:700 20px/1 -apple-system,Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}" +
@@ -139,7 +141,74 @@
     applyZoom();
   }
 
-  function init() { addCss(); paintBar(); buildBar(); ping(); }
+  /* ---------- التحديث التلقائي ---------- */
+  var PATH = location.pathname, UKEY = "ghUpd:" + PATH;
+  var loaded = Date.parse(document.lastModified) || 0;   // تاريخ النسخة المفتوحة
+  var newer = 0, checking = false, lastCheck = 0, lastAct = 0, lastType = 0, lastFile = 0, hidAt = 0, going = false;
+  ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (n) { document.addEventListener(n, function () { lastAct = Date.now(); }, { capture: true, passive: true }); });
+  document.addEventListener("input", function () { lastType = Date.now(); }, true);
+  // اختيار ملف أو تصوير: الجوال يطلع من الصفحة ويرجع لها، فما نحدّث وقتها
+  document.addEventListener("click", function (e) { var t = e.target; if (t && t.type === "file") lastFile = Date.now(); }, true);
+  function windowOpen() {   // نافذة مفتوحة تغطي الصفحة
+    var W = innerWidth, H = innerHeight, e = document.elementFromPoint(W / 2, H / 2);
+    for (; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+      if (getComputedStyle(e).position === "fixed") { var r = e.getBoundingClientRect(); if (r.width >= W * 0.9 && r.height >= H * 0.9) return true; }
+    }
+    return false;
+  }
+  function busy() {
+    var a = document.activeElement, n = Date.now();
+    return (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || n - lastType < 60000 || n - lastFile < 300000 || windowOpen();
+  }
+  function reloadNow() {
+    if (going) return; going = true;
+    try { sessionStorage.setItem(UKEY, String(newer)); } catch (e) {}
+    var go = function () { location.reload(); };
+    var t = setTimeout(go, 6000);
+    // نجدد النسخة المحفوظة في الجهاز أول، بعدين نفتحها
+    fetch(PATH, { cache: "reload" }).then(function (r) { return r.text(); }).then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
+    setTimeout(function () { going = false; }, 15000);
+  }
+  function showUpd() {
+    if (!document.body || document.getElementById("ghUpd")) return;
+    addCss();
+    var b = document.createElement("button"); b.id = "ghUpd"; b.type = "button"; b.textContent = "🔄 فيه تحديث جديد — اضغط للتحديث";
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (windowOpen() && !confirm("عندك نافذة مفتوحة، واللي ما حفظته فيها بيروح. تحدّث الحين؟")) return;
+      b.textContent = "جاري التحديث…"; reloadNow();
+    });
+    document.body.appendChild(b);
+  }
+  function decide(fresh) {   // fresh = توه فتح الصفحة أو رجع لها
+    if (!newer || going || document.visibilityState !== "visible") return;
+    var tried = ""; try { tried = sessionStorage.getItem(UKEY); } catch (e) {}
+    if (tried === String(newer)) return;   // جربنا نفس التحديث وما وصل للجهاز بعد: لا نكرر
+    if (!busy() && (fresh || Date.now() - lastAct > 180000)) reloadNow(); else showUpd();
+  }
+  function checkUpd(fresh) {
+    if (checking || navigator.onLine === false) return;
+    checking = true; lastCheck = Date.now();
+    fetch(PATH, { method: "HEAD", cache: "no-store" }).then(function (r) {
+      checking = false;
+      var m = r.ok ? Date.parse(r.headers.get("last-modified") || "") : 0;
+      if (!m) return;
+      if (!loaded) { loaded = m; return; }
+      if (m > loaded + 1500) { newer = m; decide(fresh); }
+    }).catch(function () { checking = false; });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible") { hidAt = Date.now(); return; }
+    checkUpd(Date.now() - hidAt > 20000);
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) checkUpd(true); });
+  setInterval(function () {
+    if (document.visibilityState !== "visible") return;
+    if (newer) decide(false);
+    if (Date.now() - lastCheck > 120000) checkUpd(false);
+  }, 30000);
+
+  function init() { addCss(); paintBar(); buildBar(); ping(); checkUpd(true); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   if (standalone && zoom !== 1) document.documentElement.style.zoom = String(zoom);
 
