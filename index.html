@@ -29,7 +29,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1
 main{max-width:760px;margin:0 auto;padding:32px 16px 40px}
 h1{font-size:34px;line-height:1.2;margin:8px 4px 28px;font-weight:800;text-align:center}
 #ghInstallBtn{display:block;margin:-12px auto 24px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
 a.box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;min-height:170px;padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
 a.box:hover,a.box:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgb(0 0 0/.08)}
 a.box:focus-visible{outline:3px solid var(--c);outline-offset:2px}
@@ -37,8 +37,8 @@ a.box:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .ic svg{width:30px;height:30px}
 .nm{font-size:20px;font-weight:700;line-height:1.3}
 .go{font-size:14px;color:var(--mute)}
-@media(max-width:640px){.grid{gap:12px}}
-@media(max-width:420px){.grid{gap:10px}a.box{min-height:150px;padding:16px}.nm{font-size:17px}h1{font-size:28px}}
+@media(max-width:640px){.grid{gap:12px}a.box{gap:9px;min-height:156px;padding:12px 6px}.ic{width:50px;height:50px}.nm{font-size:17px}}
+@media(max-width:420px){.grid{gap:10px}.nm{font-size:17px}h1{font-size:28px}}
 </style>
 <main>
 <h1>شركة غسان القابضة</h1>
@@ -46,11 +46,11 @@ a.box:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 <div class="grid">
 <a class="box" style="--c:#b08a3e" href="https://rakanshindi.github.io/GHASSAN1/">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
-<span><span class="nm">أرشيف فواتير الموظفين والضريبة</span><br><span class="go">اضغط للفتح</span></span>
+<span><span class="nm">عهدة الموظفين</span><br><span class="go">اضغط للفتح</span></span>
 </a>
 <a class="box" style="--c:#9a6b6b" href="https://rakanshindi.github.io/asasi/">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span>
-<span><span class="nm">أساسي</span><br><span class="go">اضغط للفتح</span></span>
+<span><span class="nm">الاستحقاقات والأساسي</span><br><span class="go">اضغط للفتح</span></span>
 </a>
 <a class="box" style="--c:#0f6e56" href="https://rakanshindi.github.io/maham/">
 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8.500 14l2.500 2.500 4.500-5"/></svg></span>
