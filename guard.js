@@ -44,7 +44,15 @@
     "html.gh-off .gh-w{opacity:.45!important}" +
     "#ghBar{position:fixed;left:8px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:2147482999;display:flex;flex-direction:column;gap:6px;direction:rtl}" +
     "#ghBar button{width:42px;height:42px;border-radius:50%;border:1px solid #e5d6ac;background:rgba(255,253,247,.94);color:#8a6414;font:700 20px/1 -apple-system,Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}" +
-    "#ghBar button:active{transform:scale(.92)}";
+    "#ghBar button:active{transform:scale(.92)}" + tint();
+  // أزرار كل موقع بلون الموقع نفسه (صفحة المربعات تبقى على لونها)
+  function tint() {
+    var p = location.pathname.toLowerCase(), c =
+      p.indexOf("/ghassan1") === 0 ? ["#a77c1c", "#fffdf7"] :
+      p.indexOf("/asasi/akar") === 0 ? ["var(--acc,#2dd4bf)", "#04201d"] :
+      p.indexOf("/asasi") === 0 ? ["var(--pri,#1f5c57)", "var(--priInk,#fff)"] : null;
+    return c ? "#ghBar button{background:" + c[0] + ";color:" + c[1] + ";border:1.5px solid rgba(255,255,255,.75)}#ghBar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}" : "";
+  }
   function addCss() {
     if (document.getElementById("ghGuardCss")) return;
     var st = document.createElement("style"); st.id = "ghGuardCss"; st.textContent = css;
@@ -127,7 +135,7 @@
     addCss();
     var bar = document.createElement("div"); bar.id = "ghBar";
     var html = "";
-    if (!isHome) html += '<button type="button" data-a="home" aria-label="الرئيسية">🏠</button>';
+    if (!isHome) html += '<button type="button" data-a="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg></button>';
     html += '<button type="button" data-a="in" aria-label="تكبير">＋</button><button type="button" data-a="out" aria-label="تصغير">－</button>';
     bar.innerHTML = html;
     bar.addEventListener("click", function (e) {
