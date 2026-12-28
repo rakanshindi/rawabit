@@ -122,5 +122,25 @@ a.box:nth-child(2){--i:1}a.box:nth-child(3){--i:2}a.box:nth-child(4){--i:3}
   window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
 })();
 </script>
+<script>
+// تجهيز المواقع بالخلفية: نحمّل صفحة كل مربع ظاهر وملفات Firebase المكتوبة فيها، فلمن ينضغط المربع تكون محفوظة في الجهاز.
+// ما نلمس بيانات ولا حسابات. ويتوقف مع الضغط، أو لو الجوال على توفير البيانات أو النت ضعيف جداً
+window.addEventListener("load", function () {
+  var n = navigator.connection || {}, stop = false;
+  if (!window.fetch || n.saveData || /2g/.test(n.effectiveType || "")) return;
+  document.querySelector(".grid").addEventListener("click", function () { stop = true; });
+  function get(u) { return stop ? Promise.resolve("") : fetch(u, { priority: "low" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }); }
+  setTimeout(function () {
+    var pages = [].map.call(document.querySelectorAll("a.box:not([hidden])"), function (a) { return a.href; }), seen = {};
+    pages.reduce(function (p, u) {
+      return p.then(function () { return get(u); }).then(function (h) {
+        (h.match(/https:\/\/www\.gstatic\.com\/firebasejs\/[\d.]+\/firebase-[a-z-]+\.js(?=">)/g) || []).forEach(function (x) { seen[x] = 1; });
+      });
+    }, Promise.resolve()).then(function () {
+      Object.keys(seen).reduce(function (p, u) { return p.then(function () { return get(u); }); }, Promise.resolve());
+    });
+  }, 300);
+});
+</script>
 </body>
 </html>
