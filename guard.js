@@ -1,6 +1,6 @@
 /* شركة غسان القابضة — ملف مشترك لكل المواقع:
    1) منع الإضافة والتعديل والحذف لما ما يكون فيه نت (مع شريط أحمر فوق)
-   2) داخل التطبيق فقط: أزرار 🏠 الرئيسية و ➕ / ➖ تكبير وتصغير الصفحة
+   2) داخل التطبيق فقط (كل المواقع ما عدا صفحة المربعات): أزرار 🏠 الرئيسية و ➕ / ➖ تكبير وتصغير الصفحة
    3) تحديث تلقائي: لو انرفعت نسخة أحدث من الموقع يحدّث نفسه، ولو فيه شي مفتوح يطلع شريط بس */
 (function () {
   if (window.GHGuard) return;
@@ -122,7 +122,8 @@
   /* ---------- داخل التطبيق: 🏠 و ➕ / ➖ ---------- */
   var ZKEY = "ghZoom:" + location.pathname.toLowerCase();
   var zoom = 1;
-  try { zoom = parseFloat(localStorage.getItem(ZKEY)) || 1; } catch (e) {}
+  // صفحة المربعات بدون تكبير وتصغير، فما نقرأ لها حجم محفوظ من قبل
+  if (!isHome) try { zoom = parseFloat(localStorage.getItem(ZKEY)) || 1; } catch (e) {}
   function applyZoom() {
     zoom = Math.round(Math.min(1.6, Math.max(0.7, zoom)) * 10) / 10;
     document.documentElement.style.zoom = zoom === 1 ? "" : String(zoom);
@@ -131,11 +132,10 @@
     try { localStorage.setItem(ZKEY, String(zoom)); } catch (e) {}
   }
   function buildBar() {
-    if (!standalone || document.getElementById("ghBar")) return;
+    if (!standalone || isHome || document.getElementById("ghBar")) return;
     addCss();
     var bar = document.createElement("div"); bar.id = "ghBar";
-    var html = "";
-    if (!isHome) html += '<button type="button" data-a="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg></button>';
+    var html = '<button type="button" data-a="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg></button>';
     html += '<button type="button" data-a="in" aria-label="تكبير">＋</button><button type="button" data-a="out" aria-label="تصغير">－</button>';
     bar.innerHTML = html;
     bar.addEventListener("click", function (e) {

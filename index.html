@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شركة غسان القابضة</title>
-<script src="/rawabit/guard.js"></script>
+<script src="/rawabit/guard.js?v=2"></script>
 <link rel="manifest" href="/rawabit/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/rawabit/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/rawabit/icons/icon-192.png">
-<meta name="theme-color" content="#b8892b">
+<meta name="theme-color" content="#0a2549">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="غسان القابضة">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script src="/rawabit/install.js"></script>
 <meta name="claude:search" content="صفحة روابط فيها ثلاثة مربعات كبيرة، كل مربع يفتح موقعاً من مواقع العمل بضغطة واحدة. تصميم هادئ بألوان ناعمة يناسب الجوال والكمبيوتر. تشبه شاشة اختصارات أو لوحة تطبيقات.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Marcellus&display=swap">
+<link rel="preload" as="image" href="/rawabit/icons/gh-gold.webp">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efe9df,#1c1a17);--card:light-dark(#f8f4ec,#28251f);--ink:light-dark(#2e2a24,#ece5d8);--mute:light-dark(#7a7164,#a79e8f);--line:light-dark(#ddd3c3,#3a352d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,21 +27,29 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1
 </head>
 <body>
 <style>
-main{max-width:760px;margin:0 auto;padding:32px 16px 40px}
-h1{font-size:34px;line-height:1.2;margin:8px 4px 28px;font-weight:800;text-align:center}
-#ghInstallBtn{display:block;margin:-12px auto 24px}
+main{max-width:760px;margin:0 auto;padding:0 16px 40px}
+/* الترويسة: اللوقو وخلفه المبنى */
+.hero{position:relative;height:400px;margin:0 -16px 20px;overflow:hidden;border-radius:0 0 36px 36px;background:#0a2549;color:#fff}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 210px 150px at 50% 54%,#0b0c1699,#0b0c1680 45%,#0b0c1600),linear-gradient(#0b0c1600 62%,#0b0c16e6)}
+.logo{position:absolute;z-index:1;left:50%;top:130px;width:236px;height:163px;margin-left:-118px;direction:ltr}
+.logo img{display:block;width:100%;height:100%}
+.logo span{position:absolute;left:138px;top:85px;font:17px/22px Marcellus,Georgia,serif;letter-spacing:3px}
+h1{position:absolute;z-index:1;left:0;right:0;top:322px;font-size:30px;line-height:1.3;margin:0;font-weight:800;text-align:center}
+#ghInstallBtn{display:block;margin:0 auto 20px}
+@media(min-width:641px){.hero{margin:20px 0 20px;border-radius:36px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
-a.box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;min-height:170px;padding:20px;border-radius:24px;background:var(--c);border:1px solid var(--c);color:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s,opacity .25s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+a.box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;min-height:178px;padding:16px;border-radius:28px;background:linear-gradient(var(--c1),var(--c));box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 6px 16px rgb(46 42 36/.16);color:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s,opacity .25s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 a.box:hover,a.box:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgb(0 0 0/.08)}
 a.box:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.ic{position:relative;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgb(255 255 255/.18);color:#fff}
-.ic svg{width:30px;height:30px}
+.ic{position:relative;width:84px;height:84px;display:grid;place-items:center;color:#fff}
+.ic svg{width:100%;height:100%;filter:drop-shadow(0 4px 6px rgb(0 0 0/.28))}
 .nm{font-size:20px;font-weight:700;line-height:1.3}
 a.box[hidden]{display:none}
 .go{font-size:14px;color:#fff}
 /* الضغط والتحميل */
 .ic svg{transition:opacity .15s}
-.ic::after{content:"";position:absolute;inset:14px;border-radius:50%;border:3px solid rgb(255 255 255/.35);border-top-color:#fff;opacity:0}
+.ic::after{content:"";position:absolute;inset:calc(50% - 17px);border-radius:50%;border:3px solid rgb(255 255 255/.35);border-top-color:#fff;opacity:0}
 a.box:active,a.box.on{transform:scale(.95);box-shadow:none}
 a.box.on .ic svg{opacity:0}
 a.box.on .ic::after{opacity:1;animation:spin .8s linear infinite}
@@ -53,27 +62,32 @@ a.box:nth-child(2){--i:1}a.box:nth-child(3){--i:2}a.box:nth-child(4){--i:3}
 @keyframes fade{from{opacity:0}}
 @keyframes pop{0%{opacity:0;transform:scale(0) rotate(-35deg)}70%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:640px){.grid{gap:12px}a.box{gap:9px;min-height:156px;padding:12px 6px}.ic{width:50px;height:50px}.nm{font-size:17px}}
+@media(max-width:640px){.grid{gap:12px}a.box{gap:10px;min-height:178px;padding:12px 6px}.ic{width:72px;height:72px}.nm{font-size:17px}}
 @media(max-width:420px){.grid{gap:10px}.nm{font-size:17px}h1{font-size:28px}}
+@media(max-width:340px){.nm{font-size:16px}}
 </style>
 <main>
+<header class="hero">
+<picture><source media="(min-width:641px)" srcset="/rawabit/icons/tower-wide.webp"><img src="/rawabit/icons/tower.webp" alt="" fetchpriority="high"></picture>
+<div class="logo"><img src="/rawabit/icons/gh-gold.webp" alt="gh"><span>GHASSAN<br>HOLDING</span></div>
 <h1>شركة غسان القابضة</h1>
+</header>
 <button id="ghInstallBtn" type="button" style="display:none;padding:12px 18px;border-radius:14px;border:0;background:#b8892b;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer">📲 تثبيت التطبيق</button>
 <div class="grid">
-<a class="box" style="--c:#94712c" href="https://rakanshindi.github.io/GHASSAN1/">
-<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+<a class="box" style="--c1:#a8823a;--c:#87651f" href="https://rakanshindi.github.io/GHASSAN1/">
+<span class="ic"><svg aria-hidden="true" viewBox="0 0 100 100" ><defs><linearGradient id="gra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd873"/><stop offset="1" stop-color="#ee9f1c"/></linearGradient><linearGradient id="grb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/></linearGradient><linearGradient id="grw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebf1"/></linearGradient></defs><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" fill="url(#gra)"/><path d="M30 25a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v56l-6.700-4.500-6.600 4.500-6.700-4.500-6.700 4.500-6.600-4.500-6.700 4.500z" fill="#9c5c00" opacity=".28" transform="translate(0 2.500)"/><path d="M30 25a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v56l-6.700-4.500-6.600 4.500-6.700-4.500-6.700 4.500-6.600-4.500-6.700 4.500z" fill="url(#grw)"/><path d="M39 33h22M39 42.500h22" stroke="#a9aebb" stroke-width="3.600" stroke-linecap="round"/><circle cx="50" cy="58.500" r="8.500" fill="#f0a323"/><path d="M46.300 58.700l2.700 2.700 4.900-5.200" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" transform="translate(.8 .8) scale(.984)" fill="none" stroke="url(#grb)" stroke-width="1.6"/></svg></span>
 <span><span class="nm">عهدة الموظفين</span><br><span class="go">اضغط للفتح</span></span>
 </a>
-<a class="box" id="bxA" style="--c:#8f6060" href="https://rakanshindi.github.io/asasi/">
-<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span>
+<a class="box" id="bxA" style="--c1:#a17070;--c:#825353" href="https://rakanshindi.github.io/asasi/">
+<span class="ic"><svg aria-hidden="true" viewBox="0 0 100 100" ><defs><linearGradient id="gca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e8ef"/></linearGradient><linearGradient id="gcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/></linearGradient><linearGradient id="gcw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebf1"/></linearGradient></defs><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" fill="url(#gca)"/><path d="M21 32h58M21 45h58M21 58h58" stroke="#cfd3dd" stroke-width="1.300"/><rect x="25" y="50" width="13" height="25" rx="4" fill="#ff9f2e"/><rect x="43.500" y="38" width="13" height="37" rx="4" fill="#e2536b"/><rect x="62" y="25" width="13" height="50" rx="4" fill="#3f7be8"/><path d="M20 79h60" stroke="#8a90a0" stroke-width="2.600" stroke-linecap="round"/><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" transform="translate(.8 .8) scale(.984)" fill="none" stroke="url(#gcb)" stroke-width="1.6"/></svg></span>
 <span><span class="nm">الاستحقاقات والأساسي</span><br><span class="go">اضغط للفتح</span></span>
 </a>
-<a class="box" style="--c:#0f6e56" href="https://rakanshindi.github.io/maham/">
-<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8.500 14l2.500 2.500 4.500-5"/></svg></span>
+<a class="box" style="--c1:#17805f;--c:#0b604a" href="https://rakanshindi.github.io/maham/">
+<span class="ic"><svg aria-hidden="true" viewBox="0 0 100 100" ><defs><linearGradient id="gta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe0a4"/><stop offset="1" stop-color="#0fa566"/></linearGradient><linearGradient id="gtb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/></linearGradient><linearGradient id="gtw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebf1"/></linearGradient></defs><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" fill="url(#gta)"/><rect x="27" y="26" width="46" height="56" rx="8" fill="#00553a" opacity=".3"/><rect x="27" y="23" width="46" height="56" rx="8" fill="url(#gtw)"/><rect x="38" y="17.500" width="24" height="12" rx="5" fill="#2c3340"/><circle cx="50" cy="22" r="2" fill="#aeb5c4"/><path d="M35.500 41l2.700 2.700 4.800-5.200M35.500 54.500l2.700 2.700 4.800-5.200" fill="none" stroke="#12a869" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39.200" cy="67.500" r="3.400" fill="none" stroke="#b4b9c6" stroke-width="2.200"/><path d="M49.500 41.500h15M49.500 55h15M49.500 67.500h10" stroke="#a9aebb" stroke-width="3.400" stroke-linecap="round"/><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" transform="translate(.8 .8) scale(.984)" fill="none" stroke="url(#gtb)" stroke-width="1.6"/></svg></span>
 <span><span class="nm">مهام الموظفين</span><br><span class="go">اضغط للفتح</span></span>
 </a>
-<a class="box" id="bxK" hidden style="--c:#137268" href="https://rakanshindi.github.io/asasi/akar.html">
-<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"/></svg></span>
+<a class="box" id="bxK" hidden style="--c1:#2b7f93;--c:#175a6c" href="https://rakanshindi.github.io/asasi/akar.html">
+<span class="ic"><svg aria-hidden="true" viewBox="0 0 100 100" ><defs><linearGradient id="gka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb4ff"/><stop offset="1" stop-color="#2262dc"/></linearGradient><linearGradient id="gkb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".12"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/></linearGradient><linearGradient id="gkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ebf1"/></linearGradient></defs><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" fill="url(#gka)"/><rect x="31" y="22" width="36" height="58" rx="5" fill="#0b2f7a" opacity=".3" transform="translate(0 2.500)"/><rect x="31" y="21" width="36" height="59" rx="5" fill="url(#gkw)"/><rect x="36" y="29" width="6" height="6.500" rx="1.200" fill="#9fb4d6"/><rect x="36" y="40" width="6" height="6.500" rx="1.200" fill="#ffb938"/><rect x="36" y="51" width="6" height="6.500" rx="1.200" fill="#ffb938"/><rect x="46" y="29" width="6" height="6.500" rx="1.200" fill="#ffb938"/><rect x="46" y="40" width="6" height="6.500" rx="1.200" fill="#9fb4d6"/><rect x="46" y="51" width="6" height="6.500" rx="1.200" fill="#ffb938"/><rect x="56" y="29" width="6" height="6.500" rx="1.200" fill="#ffb938"/><rect x="56" y="40" width="6" height="6.500" rx="1.200" fill="#ffb938"/><rect x="56" y="51" width="6" height="6.500" rx="1.200" fill="#9fb4d6"/><path d="M44 80V67a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v13z" fill="#2c3340"/><path d="M22 80h56" stroke="#ffffff" stroke-width="3.200" stroke-linecap="round"/><path d="M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z" transform="translate(.8 .8) scale(.984)" fill="none" stroke="url(#gkb)" stroke-width="1.6"/></svg></span>
 <span><span class="nm">العقارات</span><br><span class="go">اضغط للفتح</span></span>
 </a>
 </div>
