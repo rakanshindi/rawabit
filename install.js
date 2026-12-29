@@ -40,7 +40,7 @@
     }
     var o = document.createElement("div");
     o.id = "ghInst"; o.className = cls;
-    o.innerHTML = "<style>" + css + "</style><div class='bx'><div class='hd'><img src='/rawabit/icons/icon-192.png' alt=''><div><h3>ثبّت تطبيق غسان القابضة</h3><p>عشان يجيك التطبيق على الشاشة وتوصلك الإشعارات</p></div></div><ol>" +
+    o.innerHTML = "<style>" + css + "</style><div class='bx'><div class='hd'><img src='/rawabit/icons/icon-192.png?v=2' alt=''><div><h3>ثبّت تطبيق غسان القابضة</h3><p>عشان يجيك التطبيق على الشاشة وتوصلك الإشعارات</p></div></div><ol>" +
       steps + "</ol>" + (deferred ? "<button class='now' type='button'>📲 تثبيت الآن</button>" : "") + "<button class='later' type='button'>لاحقاً</button></div>" + (cls === "ios" ? "<div class='arrow'>⬇</div>" : "");
     o.querySelector(".later").onclick = close;
     var nb = o.querySelector(".now"); if (nb) nb.onclick = function () { close(); install(); };
